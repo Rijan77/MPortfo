@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import type { HelmetServerState } from 'react-helmet-async';
 import App from './App';
 import { projects } from './data/projects';
 import { SITE_URL } from './data/site';
@@ -28,18 +27,22 @@ export const sitemapEntries: { path: string; images: string[] }[] = [
 
 export { SITE_URL };
 
-export function render(url: string): { html: string; helmet: HelmetServerState } {
-  const helmetContext: { helmet?: HelmetServerState } = {};
-
-  const html = renderToString(
+// react-helmet-async v3 no-ops its legacy context-extraction API under React 19
+// (see its own React19Dispatcher) — under React 19 <Helmet> just renders plain
+// <title>/<meta>/<link> elements, which React natively hoists to the nearest
+// rendered <head> in the tree, anywhere in the tree, including nested deep
+// inside <App>. The sibling <head /> below exists purely to give that hoisting
+// a target; scripts/prerender.mjs splits the resulting string on </head> to
+// separate the hoisted tags from the rest of the page markup.
+export function render(url: string): string {
+  return renderToString(
     <StrictMode>
-      <HelmetProvider context={helmetContext}>
+      <head />
+      <HelmetProvider>
         <StaticRouter location={url}>
           <App />
         </StaticRouter>
       </HelmetProvider>
     </StrictMode>
   );
-
-  return { html, helmet: helmetContext.helmet! };
 }

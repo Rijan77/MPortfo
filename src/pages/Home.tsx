@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
@@ -7,6 +7,7 @@ import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
 import { experiences, education, certifications } from '../data/experience';
 import { SITE_URL, SITE_NAME, AUTHOR_NAME, GITHUB_URL, LINKEDIN_URL, absoluteUrl } from '../data/site';
+import { clientOnlyLazy } from '../lib/clientOnlyLazy';
 import profileImg  from '../assets/profile.webp';
 import profileImg2 from '../assets/profile1.webp';
 import mediishaLogo from '../assets/mediisha.png';
@@ -22,12 +23,8 @@ const LOGOS: Record<string, string> = {
   advance:  advanceLogo,
 };
 
-const HeroScene = lazy(() =>
-  typeof window === 'undefined' ? Promise.resolve({ default: () => null }) : import('../components/HeroScene')
-);
-const CTAScene = lazy(() =>
-  typeof window === 'undefined' ? Promise.resolve({ default: () => null }) : import('../components/CTAScene')
-);
+const HeroScene = clientOnlyLazy(() => import('../components/HeroScene'));
+const CTAScene = clientOnlyLazy(() => import('../components/CTAScene'));
 
 const EASE = 'easeOut' as const;
 const fadeUp = (delay = 0) => ({

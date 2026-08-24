@@ -1,15 +1,14 @@
-﻿import { useState, lazy, Suspense } from 'react';
+﻿import { useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { QRCodeSVG } from 'qrcode.react';
 import PageTransition from '../components/PageTransition';
 import { submitMessage } from '../lib/supabase';
+import { clientOnlyLazy } from '../lib/clientOnlyLazy';
 import profileImg from '../assets/profile.webp';
 import { absoluteUrl, SITE_NAME } from '../data/site';
 
-const ContactScene = lazy(() =>
-  typeof window === 'undefined' ? Promise.resolve({ default: () => null }) : import('../components/ContactScene')
-);
+const ContactScene = clientOnlyLazy(() => import('../components/ContactScene'));
 
 type FormState = 'idle' | 'loading' | 'success' | 'error';
 

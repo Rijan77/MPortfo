@@ -14,19 +14,24 @@ const serverEntry = path.join(serverDir, 'entry-server.js');
 const template = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
 const { render, routes } = await import(pathToFileURL(serverEntry).href);
 
-for (const url of routes) {
-  const { html, helmet } = render(url);
+// render(url) returns one string: React 19 natively hoists any <title>/<meta>/<link>
+// found anywhere in the tree (however deep inside <App>) into the sibling <head />
+// entry-server.tsx renders alongside it — so the output is "<head>...</head>" followed
+// by the rest of the page markup. Split on that boundary instead of relying on
+// react-helmet-async's context API, which is a no-op under React 19.
+const HEAD_RE = /^<head(?:\s[^>]*)?>([\s\S]*?)<\/head>/;
 
-  const headTags = [helmet.title, helmet.meta, helmet.link, helmet.script]
-    .map((tag) => tag.toString())
-    .filter(Boolean)
-    .join('\n    ');
+for (const url of routes) {
+  const rendered = render(url);
+  const headMatch = rendered.match(HEAD_RE);
+  const headTags = headMatch ? headMatch[1] : '';
+  const bodyHtml = headMatch ? rendered.slice(headMatch[0].length) : rendered;
 
   const page = template
     .replace(/<title>.*?<\/title>\s*/s, '')
     .replace(/<meta name="description"[^>]*>\s*/, '')
     .replace('</head>', `    ${headTags}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${html}</div>`);
+    .replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
 
   const outPath =
     url === '/' ? path.join(distDir, 'index.html') : path.join(distDir, url.replace(/^\//, ''), 'index.html');

@@ -24,7 +24,7 @@ export default function ProjectDetail() {
   return (
     <PageTransition>
       <Helmet>
-        <title>{project.title} — Rijan Acharya</title>
+        <title>{`${project.title} — Rijan Acharya`}</title>
         <meta name="description" content={`${project.subtitle}. ${project.description[0]}`} />
         <link rel="canonical" href={absoluteUrl(`/projects/${project.slug}`)} />
 
