@@ -4,8 +4,12 @@ import { Helmet } from 'react-helmet-async';
 import { QRCodeSVG } from 'qrcode.react';
 import PageTransition from '../components/PageTransition';
 import { submitMessage } from '../lib/supabase';
+import profileImg from '../assets/profile.webp';
+import { absoluteUrl, SITE_NAME } from '../data/site';
 
-const ContactScene = lazy(() => import('../components/ContactScene'));
+const ContactScene = lazy(() =>
+  typeof window === 'undefined' ? Promise.resolve({ default: () => null }) : import('../components/ContactScene')
+);
 
 type FormState = 'idle' | 'loading' | 'success' | 'error';
 
@@ -56,7 +60,19 @@ export default function Contact() {
       <Helmet>
         <title>Contact — Rijan Acharya</title>
         <meta name="description" content="Get in touch with Rijan Acharya — Flutter Developer based in Kathmandu, Nepal." />
+        <link rel="canonical" href={absoluteUrl('/contact')} />
+
+        <meta property="og:type" content="website" />
         <meta property="og:title" content="Contact — Rijan Acharya" />
+        <meta property="og:description" content="Get in touch with Rijan Acharya — Flutter Developer based in Kathmandu, Nepal." />
+        <meta property="og:image" content={absoluteUrl(profileImg)} />
+        <meta property="og:url" content={absoluteUrl('/contact')} />
+        <meta property="og:site_name" content={SITE_NAME} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Contact — Rijan Acharya" />
+        <meta name="twitter:description" content="Get in touch with Rijan Acharya — Flutter Developer based in Kathmandu, Nepal." />
+        <meta name="twitter:image" content={absoluteUrl(profileImg)} />
       </Helmet>
 
       {/* ── 3D Hero banner ─────────────────────────────────────────────── */}

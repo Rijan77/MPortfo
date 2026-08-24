@@ -8,6 +8,8 @@ export default function NotFound() {
     <PageTransition>
       <Helmet>
         <title>404 — Page Not Found</title>
+        <meta name="description" content="The page you're looking for doesn't exist." />
+        <meta name="robots" content="noindex" />
       </Helmet>
       <section style={{ minHeight: 'calc(100vh - 4rem)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1.5rem', textAlign: 'center' }}>
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.5 } }}>

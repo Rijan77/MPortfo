@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface Props {
   images: string[];
   title: string;
+  subtitle: string;
 }
 
 const SLIDE_DURATION = 3500;
@@ -14,7 +15,7 @@ const variants = {
   exit:  (dir: number) => ({ x: dir < 0 ? '100%' : '-100%', opacity: 0, transition: { duration: 0.32, ease: 'easeIn' as const } }),
 };
 
-export default function ImageCarousel({ images, title }: Props) {
+export default function ImageCarousel({ images, title, subtitle }: Props) {
   const [[idx, dir], setPage] = useState([0, 0]);
   const [paused, setPaused] = useState(false);
 
@@ -84,7 +85,7 @@ export default function ImageCarousel({ images, title }: Props) {
                   animate="center"
                   exit="exit"
                   src={images[idx]}
-                  alt={`${title} screenshot ${idx + 1}`}
+                  alt={`${title} — ${subtitle}, screenshot ${idx + 1}`}
                   loading="lazy"
                   decoding="async"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block', position: 'absolute', inset: 0 }}
@@ -140,7 +141,7 @@ export default function ImageCarousel({ images, title }: Props) {
               style={{ padding: 0, border: `2px solid ${i === idx ? '#06B6D4' : 'transparent'}`, borderRadius: '0.5rem', overflow: 'hidden', cursor: 'pointer', background: 'none', transition: 'border-color 0.2s, transform 0.2s', transform: i === idx ? 'scale(1.05)' : 'scale(1)' }}
               aria-label={`View screenshot ${i + 1}`}
             >
-              <img src={src} alt={`${title} thumbnail ${i + 1}`} style={{ width: '56px', height: '100px', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+              <img src={src} alt={`${title} — ${subtitle}, thumbnail ${i + 1}`} style={{ width: '56px', height: '100px', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
             </button>
           ))}
         </div>

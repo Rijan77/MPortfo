@@ -10,7 +10,7 @@ const slideV = {
   exit:   { x: '-100%',opacity: 0, transition: { duration: 0.35, ease: 'easeIn'  as const } },
 };
 
-function MiniSlideshow({ images, title }: { images: string[]; title: string }) {
+function MiniSlideshow({ images, title, subtitle }: { images: string[]; title: string; subtitle: string }) {
   const [idx, setIdx] = useState(0);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ function MiniSlideshow({ images, title }: { images: string[]; title: string }) {
           animate="center"
           exit="exit"
           src={images[idx]}
-          alt={`${title} screenshot ${idx + 1}`}
+          alt={`${title} — ${subtitle}, screenshot ${idx + 1}`}
           loading="lazy"
           decoding="async"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
@@ -119,7 +119,7 @@ export default function ProjectCard({ project, index = 0 }: Props) {
             <div style={{ padding: '1.5rem 1.5rem 0', display: 'flex', justifyContent: 'center', position: 'relative', zIndex: 2 }}>
               <div className="phone-frame" style={{ width: '110px', height: '185px', flexShrink: 0 }}>
                 <div style={{ width: '100%', height: '100%', paddingTop: '1.4rem', background: 'linear-gradient(135deg, #14202E 0%, #0D1525 100%)', overflow: 'hidden', position: 'relative' }}>
-                  <MiniSlideshow images={project.images} title={project.title} />
+                  <MiniSlideshow images={project.images} title={project.title} subtitle={project.subtitle} />
                 </div>
               </div>
             </div>

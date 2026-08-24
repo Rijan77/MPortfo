@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import PageTransition from '../components/PageTransition';
 import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
+import { absoluteUrl, SITE_NAME } from '../data/site';
 
 export default function Projects() {
   return (
@@ -10,7 +11,37 @@ export default function Projects() {
       <Helmet>
         <title>Projects — Rijan Acharya</title>
         <meta name="description" content="Flutter mobile apps by Rijan Acharya — AR furniture shopping, smart waste management, and flight booking." />
+        <link rel="canonical" href={absoluteUrl('/projects')} />
+
+        <meta property="og:type" content="website" />
         <meta property="og:title" content="Projects — Rijan Acharya" />
+        <meta property="og:description" content="Flutter mobile apps by Rijan Acharya — AR furniture shopping, smart waste management, and flight booking." />
+        <meta property="og:image" content={absoluteUrl(projects[0].images[0])} />
+        <meta property="og:url" content={absoluteUrl('/projects')} />
+        <meta property="og:site_name" content={SITE_NAME} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Projects — Rijan Acharya" />
+        <meta name="twitter:description" content="Flutter mobile apps by Rijan Acharya — AR furniture shopping, smart waste management, and flight booking." />
+        <meta name="twitter:image" content={absoluteUrl(projects[0].images[0])} />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Projects — Rijan Acharya',
+            url: absoluteUrl('/projects'),
+            hasPart: projects.map((p) => ({
+              '@type': 'SoftwareApplication',
+              name: p.title,
+              description: p.subtitle,
+              applicationCategory: 'MobileApplication',
+              operatingSystem: 'Android, iOS',
+              url: absoluteUrl(`/projects/${p.slug}`),
+              image: absoluteUrl(p.images[0]),
+            })),
+          })}
+        </script>
       </Helmet>
 
       <section style={{ padding: 'clamp(3rem, 8vw, 6rem) 1.5rem', position: 'relative', overflow: 'hidden' }}>

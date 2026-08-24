@@ -6,6 +6,7 @@ import PageTransition from '../components/PageTransition';
 import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
 import { experiences, education, certifications } from '../data/experience';
+import { SITE_URL, SITE_NAME, AUTHOR_NAME, GITHUB_URL, LINKEDIN_URL, absoluteUrl } from '../data/site';
 import profileImg  from '../assets/profile.webp';
 import profileImg2 from '../assets/profile1.webp';
 import mediishaLogo from '../assets/mediisha.png';
@@ -21,8 +22,12 @@ const LOGOS: Record<string, string> = {
   advance:  advanceLogo,
 };
 
-const HeroScene = lazy(() => import('../components/HeroScene'));
-const CTAScene  = lazy(() => import('../components/CTAScene'));
+const HeroScene = lazy(() =>
+  typeof window === 'undefined' ? Promise.resolve({ default: () => null }) : import('../components/HeroScene')
+);
+const CTAScene = lazy(() =>
+  typeof window === 'undefined' ? Promise.resolve({ default: () => null }) : import('../components/CTAScene')
+);
 
 const EASE = 'easeOut' as const;
 const fadeUp = (delay = 0) => ({
@@ -77,7 +82,7 @@ function TiltPhoto() {
             <motion.img
               key={photoIdx}
               src={current.src}
-              alt="Rijan Acharya"
+              alt="Rijan Acharya, Flutter Developer"
               // eslint-disable-next-line @typescript-eslint/ban-ts-comment
               // @ts-ignore — fetchpriority is valid HTML but TS types lag behind
               fetchpriority="high"
@@ -156,7 +161,7 @@ function TimelineItem({ left, right, dot, index, leftIsCard = true }: { left: Re
   );
 }
 
-function LogoDot({ logoKey, glowColor, fallback }: { logoKey: string; glowColor: string; fallback: string }) {
+function LogoDot({ logoKey, glowColor, fallback, label }: { logoKey: string; glowColor: string; fallback: string; label: string }) {
   const src = LOGOS[logoKey];
   return (
     <div style={{
@@ -170,7 +175,7 @@ function LogoDot({ logoKey, glowColor, fallback }: { logoKey: string; glowColor:
       position: 'relative', zIndex: 3,
     }}>
       {src
-        ? <img src={src} alt={logoKey} style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }} />
+        ? <img src={src} alt={`${label} logo`} style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }} />
         : <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 800, fontSize: '1.1rem', color: glowColor }}>{fallback}</span>
       }
     </div>
@@ -234,9 +239,38 @@ export default function Home() {
   return (
     <PageTransition>
       <Helmet>
-        <title>Rijan Acharya — Flutter Developer</title>
-        <meta name="description" content="Flutter Developer and Software Engineer based in Kathmandu, Nepal, specializing in cross-platform mobile apps for healthcare." />
-        <meta property="og:title" content="Rijan Acharya — Flutter Developer" />
+        <title>Rijan Acharya — Flutter Developer & Software Engineer</title>
+        <meta name="description" content="Rijan Acharya is a Flutter Developer and Software Engineer based in Kathmandu, Nepal, specializing in cross-platform mobile apps for healthcare." />
+        <link rel="canonical" href={absoluteUrl('/')} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Rijan Acharya — Flutter Developer & Software Engineer" />
+        <meta property="og:description" content="Flutter Developer and Software Engineer based in Kathmandu, Nepal, specializing in cross-platform mobile apps for healthcare." />
+        <meta property="og:image" content={absoluteUrl(profileImg)} />
+        <meta property="og:url" content={absoluteUrl('/')} />
+        <meta property="og:site_name" content={SITE_NAME} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Rijan Acharya — Flutter Developer & Software Engineer" />
+        <meta name="twitter:description" content="Flutter Developer and Software Engineer based in Kathmandu, Nepal, specializing in cross-platform mobile apps for healthcare." />
+        <meta name="twitter:image" content={absoluteUrl(profileImg)} />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: AUTHOR_NAME,
+            jobTitle: 'Flutter Developer & Software Engineer',
+            url: SITE_URL,
+            image: absoluteUrl(profileImg),
+            address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' },
+            sameAs: [
+              GITHUB_URL,
+              LINKEDIN_URL,
+              // Add any other public profiles here (Twitter/X, Dribbble, etc.)
+            ],
+          })}
+        </script>
       </Helmet>
 
       {/* ══ HERO ══════════════════════════════════════════════════════════ */}
@@ -373,7 +407,7 @@ export default function Home() {
                   key={i}
                   index={i}
                   leftIsCard={isLeft}
-                  dot={<LogoDot logoKey={exp.logoKey} glowColor={exp.current ? '#06B6D4' : '#334155'} fallback={exp.company[0]} />}
+                  dot={<LogoDot logoKey={exp.logoKey} glowColor={exp.current ? '#06B6D4' : '#334155'} fallback={exp.company[0]} label={exp.company} />}
                   left={isLeft
                     ? <ExpCard role={exp.role} company={exp.company} bullets={exp.bullets} current={exp.current} />
                     : <DateLabel text={exp.period} align="right" />
@@ -422,7 +456,7 @@ export default function Home() {
                   key={i}
                   index={i}
                   leftIsCard={isLeft}
-                  dot={<LogoDot logoKey={edu.logoKey} glowColor="#8B5CF6" fallback={edu.institution[0]} />}
+                  dot={<LogoDot logoKey={edu.logoKey} glowColor="#8B5CF6" fallback={edu.institution[0]} label={edu.institution} />}
                   left={isLeft
                     ? <EduCard degree={edu.degree} institution={edu.institution} period={edu.period} />
                     : <DateLabel text={edu.period} align="right" />

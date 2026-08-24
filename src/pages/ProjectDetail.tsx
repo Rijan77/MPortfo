@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import PageTransition from '../components/PageTransition';
 import { getProject, getAdjacentProjects } from '../data/projects';
 import ImageCarousel from '../components/ImageCarousel';
+import { absoluteUrl, SITE_NAME } from '../data/site';
 
 const techColors: Record<string, string> = {
   Flutter:  '#54C5F8',
@@ -25,7 +26,35 @@ export default function ProjectDetail() {
       <Helmet>
         <title>{project.title} — Rijan Acharya</title>
         <meta name="description" content={`${project.subtitle}. ${project.description[0]}`} />
+        <link rel="canonical" href={absoluteUrl(`/projects/${project.slug}`)} />
+
+        <meta property="og:type" content="website" />
         <meta property="og:title" content={`${project.title} — Rijan Acharya`} />
+        <meta property="og:description" content={`${project.subtitle}. ${project.description[0]}`} />
+        <meta property="og:image" content={absoluteUrl(project.images[0])} />
+        <meta property="og:url" content={absoluteUrl(`/projects/${project.slug}`)} />
+        <meta property="og:site_name" content={SITE_NAME} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${project.title} — Rijan Acharya`} />
+        <meta name="twitter:description" content={`${project.subtitle}. ${project.description[0]}`} />
+        <meta name="twitter:image" content={absoluteUrl(project.images[0])} />
+
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: project.title,
+            description: project.description.join(' '),
+            applicationCategory: 'MobileApplication',
+            operatingSystem: 'Android, iOS',
+            url: absoluteUrl(`/projects/${project.slug}`),
+            image: project.images.map((img) => absoluteUrl(img)),
+            author: { '@type': 'Person', name: 'Rijan Acharya' },
+            ...(project.github ? { codeRepository: project.github } : {}),
+            keywords: project.tech.join(', '),
+          })}
+        </script>
       </Helmet>
 
       <section style={{ padding: 'clamp(3rem, 8vw, 5rem) 1.5rem', position: 'relative', overflow: 'hidden' }}>
@@ -75,7 +104,7 @@ export default function ProjectDetail() {
             animate={{ opacity: 1, y: 0, transition: { delay: 0.1 } }}
             style={{ marginBottom: '3rem', display: 'flex', justifyContent: 'center' }}
           >
-            <ImageCarousel images={project.images} title={project.title} />
+            <ImageCarousel images={project.images} title={project.title} subtitle={project.subtitle} />
           </motion.div>
 
           {/* Description */}

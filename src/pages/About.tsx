@@ -8,6 +8,7 @@ import mediishaLogo from '../assets/mediisha.png';
 import diyaloLogo   from '../assets/diyalo.jpg';
 import pcpsLogo     from '../assets/pcps.png';
 import advanceLogo  from '../assets/advance.jpg';
+import { absoluteUrl, SITE_NAME } from '../data/site';
 
 const LOGOS: Record<string, string> = {
   mediisha: mediishaLogo,
@@ -28,8 +29,20 @@ export default function About() {
     <PageTransition>
       <Helmet>
         <title>About — Rijan Acharya</title>
-        <meta name="description" content="Flutter Developer from Kathmandu. My experience, skills, education, and the story behind the work." />
+        <meta name="description" content="About Rijan Acharya — Flutter Developer from Kathmandu, Nepal. My experience, skills, education, and the story behind the work." />
+        <link rel="canonical" href={absoluteUrl('/about')} />
+
+        <meta property="og:type" content="website" />
         <meta property="og:title" content="About — Rijan Acharya" />
+        <meta property="og:description" content="Flutter Developer from Kathmandu, Nepal. My experience, skills, education, and the story behind the work." />
+        <meta property="og:image" content={absoluteUrl(profileImg)} />
+        <meta property="og:url" content={absoluteUrl('/about')} />
+        <meta property="og:site_name" content={SITE_NAME} />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About — Rijan Acharya" />
+        <meta name="twitter:description" content="Flutter Developer from Kathmandu, Nepal. My experience, skills, education, and the story behind the work." />
+        <meta name="twitter:image" content={absoluteUrl(profileImg)} />
       </Helmet>
 
       {/* Hero */}
@@ -57,7 +70,7 @@ export default function About() {
               <div style={{ position: 'relative', width: '200px', height: '200px', borderRadius: '1rem', overflow: 'hidden', border: '2px solid rgba(6,182,212,0.25)', boxShadow: '0 8px 40px rgba(6,182,212,0.15)' }}>
                 <img
                   src={profileImg}
-                  alt="Rijan Acharya"
+                  alt="Rijan Acharya, Flutter Developer"
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   onError={e => {
                     const img = e.target as HTMLImageElement;

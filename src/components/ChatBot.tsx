@@ -221,7 +221,7 @@ export default function ChatBot() {
             >
               <img
                 src={profileImg}
-                alt="Rijan Acharya"
+                alt="Rijan Acharya, Flutter Developer"
                 style={{
                   width: 36,
                   height: 36,
